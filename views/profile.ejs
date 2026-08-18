@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+</head>
+<body>
+    <p>Profile page.</p>
+
+    <script>
+        fetch('/profile-data')
+        .then(res => res.ok ? res.json() : Proimse.reject())
+        .then(data => { document.querySelector('p').innerText = `Welcome, ${data.user.email}`}).catch(() => window.location.href='/')
+    </script>
+</body>
+</html>
